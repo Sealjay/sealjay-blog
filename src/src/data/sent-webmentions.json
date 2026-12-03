@@ -155,7 +155,9 @@
     "status": "no-endpoint"
   },
   "https://sealjay.com/blog/call-to-action-on-green-software-establishing-a-centre-of-excellence/ -> https://twitter.com/gsfcommunity": "no-endpoint",
-  "https://sealjay.com/blog/call-to-action-on-green-software-establishing-a-centre-of-excellence/ -> https://www.linkedin.com/company/green-software-foundation": "no-endpoint",
+  "https://sealjay.com/blog/call-to-action-on-green-software-establishing-a-centre-of-excellence/ -> https://www.linkedin.com/company/green-software-foundation": {
+    "status": "no-endpoint"
+  },
   "https://sealjay.com/blog/call-to-action-on-green-software-establishing-a-centre-of-excellence/ -> https://creativecommons.org/licenses/by/4.0/": {
     "status": "no-endpoint"
   },
@@ -245,7 +247,9 @@
     "status": "no-endpoint"
   },
   "https://sealjay.com/blog/creative-sector-embracing-the-use-of-ai/ -> https://odico.dk/": "no-endpoint",
-  "https://sealjay.com/blog/creativity-of-code-interdisciplinary-design-ai/ -> https://www.linkedin.com/pulse/creativity-code-interdisciplinary-design-age-ai-chris-lloyd-jones-ir24e": "no-endpoint",
+  "https://sealjay.com/blog/creativity-of-code-interdisciplinary-design-ai/ -> https://www.linkedin.com/pulse/creativity-code-interdisciplinary-design-age-ai-chris-lloyd-jones-ir24e": {
+    "status": "no-endpoint"
+  },
   "https://sealjay.com/blog/enabling-a-future-ready-business-with-ai-and-ia/ -> https://www.telegraph.co.uk/business/business-reporter/enabling-business-with-ai-and-ia/": {
     "status": "no-endpoint"
   },
@@ -259,7 +263,9 @@
   "https://sealjay.com/blog/ethical-and-productivity-implications-of-intelligent-code-creation/ -> https://www.avanade.com/en/blogs/techs-and-specs/software-development/intelligent-code-creation": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/exploring-computer-using-agents/ -> https://www.linkedin.com/pulse/exploring-potential-computer-using-agents-insights-from-lloyd-jones-bp0ge": "no-endpoint",
+  "https://sealjay.com/blog/exploring-computer-using-agents/ -> https://www.linkedin.com/pulse/exploring-potential-computer-using-agents-insights-from-lloyd-jones-bp0ge": {
+    "status": "no-endpoint"
+  },
   "https://sealjay.com/blog/extracting-transcripts-and-insights-from-videos-in-python/ -> https://learn.microsoft.com/en-us/azure/media-services/latest/azure-media-services-retirement?WT.mc_id=AI-MVP-5004204": {
     "status": "no-endpoint"
   },
@@ -427,7 +433,9 @@
   "https://sealjay.com/blog/microsoft-build-2020-part-2-and-theres-more/ -> https://web.archive.org/web/20240920113157/https://www.avanade.com/en/blogs/avanade-insights/innovation/microsoft-build-2020-part-2": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/microsoft-ignite-2024-ai-security-adaptive-cloud/ -> https://www.linkedin.com/pulse/microsoft-ignite-2024-embracing-ai-security-adaptive-lloyd-jones-msv8e": "no-endpoint",
+  "https://sealjay.com/blog/microsoft-ignite-2024-ai-security-adaptive-cloud/ -> https://www.linkedin.com/pulse/microsoft-ignite-2024-embracing-ai-security-adaptive-lloyd-jones-msv8e": {
+    "status": "no-endpoint"
+  },
   "https://sealjay.com/blog/microsoft-inspire-2021-protecting-your-ledger-with-azure-confidential-computing/ -> https://learn.microsoft.com/en-us/azure/confidential-ledger/overview?WT.mc_id=AI-MVP-5004204": {
     "status": "no-endpoint"
   },
