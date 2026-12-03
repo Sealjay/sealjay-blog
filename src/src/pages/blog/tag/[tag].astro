@@ -32,16 +32,31 @@ export async function getStaticPaths() {
     return countDiff !== 0 ? countDiff : a.localeCompare(b)
   })
 
-  return [...tagSet].map((tag) => {
+  const legacyEncodedTagAliases = new Map([
+    ['anomaly-detector', 'anomaly detector'],
+    ['azure-ai-foundry', 'azure ai foundry'],
+    ['cognitive-services', 'cognitive services'],
+    ['digital-twins', 'digital twins'],
+    ['external-media', 'external media'],
+    ['iso-27034', 'iso 27034'],
+    ['machine-learning', 'machine learning'],
+    ['open-source', 'open source'],
+  ])
+
+  return [...tagSet].flatMap((tag) => {
     const slug = tagSlug(tag)
     const filteredPosts = allPosts
       .filter((post) => post.data.tags?.includes(tag))
       .sort((b, a) => a.data.pubDateTime.valueOf() - b.data.pubDateTime.valueOf())
 
-    return {
-      params: { tag: slug },
+    const params = [slug]
+    const legacyAlias = legacyEncodedTagAliases.get(slug)
+    if (legacyAlias) params.push(legacyAlias)
+
+    return params.map((param) => ({
+      params: { tag: param },
       props: { tag, posts: filteredPosts, allTags: sortedTags },
-    }
+    }))
   })
 }
 
