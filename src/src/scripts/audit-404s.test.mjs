@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
 import { audit404Paths, classify404, reported404Paths } from './audit-404s.mjs'
@@ -23,6 +24,14 @@ test('classifies explicit legacy aliases and redirects', () => {
   assert.equal(classify404('/blog/tag/external%20media/', repoRoot), 'redirectable')
   assert.equal(classify404('/blog/tag/anomaly%20detector/', repoRoot), 'redirectable')
   assert.equal(classify404('/blog/tag/digital%20twins/', repoRoot), 'redirectable')
+})
+
+test('includes literal-space and encoded-space tag aliases', () => {
+  const config = JSON.parse(fs.readFileSync(path.join(repoRoot, 'src', 'public', 'staticwebapp.config.json'), 'utf8'))
+  assert.ok(config.routes.some((route) => route.route === '/blog/tag/azure%20ai%20foundry'))
+  assert.ok(config.routes.some((route) => route.route === '/blog/tag/azure ai foundry'))
+  assert.ok(config.routes.some((route) => route.route === '/blog/tag/digital%20twins'))
+  assert.ok(config.routes.some((route) => route.route === '/blog/tag/digital twins'))
 })
 
 test('classifies assets as legacy public URLs when their source asset exists', () => {
