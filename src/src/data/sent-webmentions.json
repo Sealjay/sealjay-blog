@@ -154,7 +154,9 @@
   "https://sealjay.com/blog/call-to-action-on-green-software-establishing-a-centre-of-excellence/ -> https://greensoftware.foundation/projects/speakers": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/call-to-action-on-green-software-establishing-a-centre-of-excellence/ -> https://twitter.com/gsfcommunity": "no-endpoint",
+  "https://sealjay.com/blog/call-to-action-on-green-software-establishing-a-centre-of-excellence/ -> https://twitter.com/gsfcommunity": {
+    "status": "no-endpoint"
+  },
   "https://sealjay.com/blog/call-to-action-on-green-software-establishing-a-centre-of-excellence/ -> https://www.linkedin.com/company/green-software-foundation": {
     "status": "no-endpoint"
   },
@@ -364,7 +366,9 @@
     "status": "no-endpoint"
   },
   "https://sealjay.com/blog/github-copilot-gpt-3-powered-coding/ -> https://copilot.github.com": "no-endpoint",
-  "https://sealjay.com/blog/green-software-engineering-at-microsoft-build/ -> https://twitter.com/darsh262": "no-endpoint",
+  "https://sealjay.com/blog/green-software-engineering-at-microsoft-build/ -> https://twitter.com/darsh262": {
+    "status": "no-endpoint"
+  },
   "https://sealjay.com/blog/green-software-engineering-at-microsoft-build/ -> https://mybuild.microsoft.com/en-US/sessions/bc226aa3-9d7a-4930-b916-3eb1b18863b4": "no-endpoint",
   "https://sealjay.com/blog/green-software-making-an-impact/ -> https://greensoftware.foundation/projects/software-carbon-intensity-sci-specification": {
     "status": "no-endpoint"
@@ -445,7 +449,9 @@
   "https://sealjay.com/blog/open-source-reduce-software-emissions-podcast/ -> https://podcasts.apple.com/gb/podcast/how-can-open-source-help-reduce-software-emissions/id1618265745?i=1000564490821": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/oral-culture-and-the-rise-of-literacy/ -> https://zeynep.substack.com/p/the-clubhouse-app-and-the-rise-of": "no-endpoint",
+  "https://sealjay.com/blog/oral-culture-and-the-rise-of-literacy/ -> https://zeynep.substack.com/p/the-clubhouse-app-and-the-rise-of": {
+    "status": "no-endpoint"
+  },
   "https://sealjay.com/blog/power-automate-for-individual-group-notifications/ -> https://learn.microsoft.com/en-us/connectors/teams/?WT.mc_id=AI-MVP-5004204": {
     "status": "no-endpoint"
   },
@@ -644,7 +650,9 @@
     "status": "no-endpoint"
   },
   "https://sealjay.com/blog/whats-on-the-horizon-2021-mit-future-compute/ -> https://myignite.microsoft.com/sessions/cb258175-2e65-49fe-919c-23c88dca54c7?source=sessions": "no-endpoint",
-  "https://sealjay.com/blog/why-cios-should-focus-on-trimming-their-internal-email-footprint/ -> https://twitter.com/cliffsaran": "no-endpoint",
+  "https://sealjay.com/blog/why-cios-should-focus-on-trimming-their-internal-email-footprint/ -> https://twitter.com/cliffsaran": {
+    "status": "no-endpoint"
+  },
   "https://sealjay.com/blog/why-cios-should-focus-on-trimming-their-internal-email-footprint/ -> https://www.computerweekly.com/news/252467564/Why-CIOs-should-focus-on-trimming-their-internal-email-footprint": "no-endpoint",
   "https://sealjay.com/ -> https://orcid.org/0000-0001-7995-7865": "no-endpoint",
   "https://sealjay.com/ -> https://mvp.microsoft.com/en-US/mvp/profile/224176f9-f3a7-eb11-b1ac-000d3a53daf4": "no-endpoint",
@@ -1099,6 +1107,9 @@
     "status": "no-endpoint"
   },
   "https://sealjay.com/blog/ethical-and-productivity-implications-of-intelligent-code-creation/ -> https://web.archive.org/web/20240918120927/https://www.avanade.com/en/blogs/techs-and-specs/software-development/intelligent-code-creation": {
+    "status": "no-endpoint"
+  },
+  "https://sealjay.com/notes/2026-02-26/ -> https://msukhareva.substack.com/p/ai-agent-governance-a-bureaucracy": {
     "status": "no-endpoint"
   }
 }
