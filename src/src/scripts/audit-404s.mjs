@@ -17,6 +17,22 @@ export const reported404Paths = [
   '/blog/tag/iso%2027034/',
   '/blog/tag/machine%20learning/',
   '/blog/tag/open%20source/',
+  '/blog/tag/ai governance/',
+  '/blog/tag/ai agents/',
+  '/blog/tag/agent security/',
+  '/blog/tag/microsoft foundry/',
+  '/blog/tag/power automate/',
+  '/blog/tag/green software/',
+  '/blog/tag/bing search/',
+  '/blog/tag/api management/',
+  '/blog/tag/prompt injection/',
+  '/blog/tag/enterprise ai/',
+  '/blog/tag/azure apim/',
+  '/blog/tag/ai security/',
+  '/blog/tag/mcp servers/',
+  '/blog/tag/securing the realm/',
+  '/iso27034-application-security-for-ai-applications.pdf',
+  '/iso27034-owasp-microsoft-ai-security.pdf',
   '/compliance-is-just-rules',
   '/contact/',
   '/images/2021/02/Screenshot-2021-02-18-at-20.31.40.png',
@@ -92,6 +108,7 @@ export function classify404(pathname, repoRoot = path.resolve(process.cwd(), '..
 
   if (pathname.startsWith('/images/')) {
     const sourceAsset = path.join(assetRoot, 'images', pathname.replace(/^\/images\//, ''))
+    if (fs.existsSync(publicPath)) return 'existing-public-asset'
     if (fs.existsSync(sourceAsset)) return 'legacy-public-url'
   }
 

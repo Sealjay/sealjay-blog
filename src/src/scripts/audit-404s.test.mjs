@@ -34,9 +34,40 @@ test('includes literal-space and encoded-space tag aliases', () => {
   assert.ok(config.routes.some((route) => route.route === '/blog/tag/digital twins'))
 })
 
-test('classifies assets as legacy public URLs when their source asset exists', () => {
-  assert.equal(classify404('/images/2021/02/Screenshot-2021-02-18-at-20.31.40.png', repoRoot), 'legacy-public-url')
-  assert.equal(classify404('/images/2021/05/image-4.png', repoRoot), 'legacy-public-url')
+test('classifies restored image paths as public assets', () => {
+  assert.equal(classify404('/images/2021/02/Screenshot-2021-02-18-at-20.31.40.png', repoRoot), 'existing-public-asset')
+  assert.equal(classify404('/images/2021/05/image-4.png', repoRoot), 'existing-public-asset')
+})
+
+test('redirects all Search Console space-tag aliases and root-level PDFs', () => {
+  const tags = [
+    'ai governance',
+    'ai agents',
+    'agent security',
+    'microsoft foundry',
+    'power automate',
+    'cognitive services',
+    'green software',
+    'bing search',
+    'external media',
+    'api management',
+    'anomaly detector',
+    'prompt injection',
+    'enterprise ai',
+    'azure apim',
+    'ai security',
+    'mcp servers',
+    'securing the realm',
+  ]
+  for (const tag of tags) {
+    const slug = tag.replaceAll(' ', '-')
+    for (const alias of [tag, tag.replaceAll(' ', '%20')]) {
+      assert.equal(classify404(`/blog/tag/${alias}/`, repoRoot), 'redirectable')
+    }
+    assert.equal(classify404(`/blog/tag/${slug}/`, repoRoot), 'existing')
+  }
+  assert.equal(classify404('/iso27034-application-security-for-ai-applications.pdf', repoRoot), 'redirectable')
+  assert.equal(classify404('/iso27034-owasp-microsoft-ai-security.pdf', repoRoot), 'redirectable')
 })
 
 test('does not classify unrelated thin tags as canonical pages', () => {
@@ -75,12 +106,12 @@ test('reports the exact classification for every supplied 404 path', () => {
     '/blog/tag/open%20source/': 'redirectable',
     '/compliance-is-just-rules': 'redirectable',
     '/contact/': 'missing-content',
-    '/images/2021/02/Screenshot-2021-02-18-at-20.31.40.png': 'legacy-public-url',
-    '/images/2021/02/cogsearchdesign.png': 'legacy-public-url',
-    '/images/2021/02/image-21.png': 'legacy-public-url',
-    '/images/2021/02/image-24.png': 'legacy-public-url',
-    '/images/2021/05/image-4.png': 'legacy-public-url',
-    '/images/2021/05/image-5.png': 'legacy-public-url',
+    '/images/2021/02/Screenshot-2021-02-18-at-20.31.40.png': 'existing-public-asset',
+    '/images/2021/02/cogsearchdesign.png': 'existing-public-asset',
+    '/images/2021/02/image-21.png': 'existing-public-asset',
+    '/images/2021/02/image-24.png': 'existing-public-asset',
+    '/images/2021/05/image-4.png': 'existing-public-asset',
+    '/images/2021/05/image-5.png': 'existing-public-asset',
     '/links': 'missing-content',
     '/nintex-xchange-2018/': 'missing-content',
     '/robots.txt': 'existing-protocol',
@@ -88,5 +119,21 @@ test('reports the exact classification for every supplied 404 path', () => {
     '/tag/snippets/': 'redirectable',
     '/this-page-does-not-exist-ux-audit/': 'intentional-404',
     '/writing/': 'redirectable',
+    '/blog/tag/ai governance/': 'redirectable',
+    '/blog/tag/ai agents/': 'redirectable',
+    '/blog/tag/agent security/': 'redirectable',
+    '/blog/tag/microsoft foundry/': 'redirectable',
+    '/blog/tag/power automate/': 'redirectable',
+    '/blog/tag/green software/': 'redirectable',
+    '/blog/tag/bing search/': 'redirectable',
+    '/blog/tag/api management/': 'redirectable',
+    '/blog/tag/prompt injection/': 'redirectable',
+    '/blog/tag/enterprise ai/': 'redirectable',
+    '/blog/tag/azure apim/': 'redirectable',
+    '/blog/tag/ai security/': 'redirectable',
+    '/blog/tag/mcp servers/': 'redirectable',
+    '/blog/tag/securing the realm/': 'redirectable',
+    '/iso27034-application-security-for-ai-applications.pdf': 'redirectable',
+    '/iso27034-owasp-microsoft-ai-security.pdf': 'redirectable',
   })
 })
