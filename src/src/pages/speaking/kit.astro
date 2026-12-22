@@ -40,13 +40,16 @@ const examples = selectedAppearances.flatMap(({ id, annotation }) => {
 
     <section class="kit-section" id="bio-and-headshot">
       <h2>Bio and headshot</h2>
+      <div class="kit-jump-actions">
+        <button type="button" data-copy-target="bio-short" hidden>Copy short bio</button>
+        <p role="status" class="kit-copy-status"></p>
+        <a href={headshotImage.src} download="chris-lloyd-jones-headshot.jpg">Download headshot</a>
+      </div>
       <div class="kit-assets">
         <div>
           <div class="kit-bio">
             <h3>Short bio</h3>
             <p id="bio-short">{speakerBio.short}</p>
-            <button type="button" data-copy-target="bio-short" hidden>Copy short bio</button>
-            <p role="status" class="kit-copy-status"></p>
           </div>
           <details class="kit-bio kit-bio--long">
             <summary>Long bio</summary>
@@ -58,7 +61,6 @@ const examples = selectedAppearances.flatMap(({ id, annotation }) => {
         <figure class="kit-headshot">
           <Image src={headshotImage} alt="Chris Lloyd-Jones" width={160} height={160} layout="fixed" />
           <figcaption>
-            <a href={headshotImage.src} download="chris-lloyd-jones-headshot.jpg">Download headshot</a>
             <span>JPEG, {headshotImage.width} × {headshotImage.height} px</span>
           </figcaption>
         </figure>

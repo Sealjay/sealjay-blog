@@ -40,7 +40,7 @@
       <div class="search-divider"></div>
       <div id="search-status" role="status" aria-live="polite" class="search-status-wrap">
         <p id="search-empty" class="search-status hidden">
-          No results found.
+          No results found. <a href="/stream/">Browse the full archive</a>
         </p>
         <p id="search-initial" class="search-status">
           Find posts, talks, notes and projects.
@@ -467,17 +467,22 @@
         return
       }
 
-      const results = this.fuse.search(query, { limit: 10 })
+      const allResults = this.fuse.search(query)
+      const results = allResults.slice(0, 10)
 
       // Report the result count after the visitor stops typing.
       this.searchTrackTimeout = setTimeout(() => {
         if (typeof window.plausible !== 'undefined') {
-          window.plausible('Search', { props: { resultCount: String(results.length) } })
+          window.plausible('Search', { props: { resultCount: String(allResults.length) } })
         }
       }, 1000)
 
       if (this.resultCount) {
-        this.resultCount.textContent = results.length === 1 ? '1 result' : `${results.length} results`
+        if (allResults.length > 10) {
+          this.resultCount.textContent = `Showing top 10 of ${allResults.length} results`
+        } else {
+          this.resultCount.textContent = results.length === 1 ? '1 result' : `${results.length} results`
+        }
       }
       this.showStatus(results.length > 0 ? 'results' : 'empty')
 
