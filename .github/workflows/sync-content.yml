@@ -14,6 +14,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: write
+      pull-requests: write
     timeout-minutes: 15
     concurrency:
       group: sync-content
@@ -103,16 +104,22 @@ jobs:
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Commit and push
+      - name: Commit and open PR
         if: steps.changes.outputs.has_changes == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -B chore/sync-content
           git commit -m "chore: sync content (securing.quest + webmentions + mastodon + youtube)"
-          if ! git push origin HEAD:refs/heads/main; then
-            git fetch origin refs/heads/main
-            git rebase FETCH_HEAD
-            git push origin HEAD:refs/heads/main
+          git push --force origin chore/sync-content
+          if [ -z "$(gh pr list --head chore/sync-content --state open --json number --jq '.[0].number')" ]; then
+            gh pr create \
+              --base main \
+              --head chore/sync-content \
+              --title "chore: sync content (securing.quest + webmentions + mastodon + youtube)" \
+              --body "Automated content sync from Securing Quest, Webmentions, Mastodon, and YouTube."
           fi
 
       - name: Check sync status
@@ -125,12 +132,4 @@ jobs:
           echo "::error::One or more content sync steps failed (str=${{ steps.sync_str.outcome }}, webmentions=${{ steps.sync_webmentions.outcome }}, mastodon=${{ steps.sync_mastodon.outcome }}, youtube=${{ steps.sync_youtube.outcome }})"
           exit 1
 
-    outputs:
-      has_changes: ${{ steps.changes.outputs.has_changes }}
 
-  deploy:
-    needs: sync
-    if: ${{ always() && needs.sync.outputs.has_changes == 'true' }}
-    uses: ./.github/workflows/swa-deploy.yml
-    secrets:
-      AZURE_STATIC_WEB_APPS_API_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
