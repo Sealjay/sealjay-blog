@@ -10,7 +10,6 @@
       "open": true,
       "appName": "sealjay-blog",
       "env": "Production",
-      "resourceGroupName": "sj_blog_swa",
       "resourceGroup": "sealjay-blog-rg"
     }
   }
