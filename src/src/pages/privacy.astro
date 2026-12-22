@@ -8,7 +8,7 @@ import PageHeader from '../components/partials/PageHeader.astro'
   title="Privacy Policy"
   description="How I handle your data on sealjay.com - kept short because there is very little to report."
   pubDateTime={new Date('1 March 2019')}
-  updatedDate={new Date('27 November 2026')}
+  updatedDate={new Date('22 December 2026')}
 >
   <Container>
     <PageHeader
@@ -94,8 +94,25 @@ import PageHeader from '../components/partials/PageHeader.astro'
       <h2>Embedded content</h2>
       <p>
         Some posts include embedded YouTube videos and GitHub Gists. When these embeds load,
-        your browser connects to youtube.com or gist.github.com, which means your IP address and
-        browser information are sent to those services.
+        your browser connects to youtube.com, gist.github.com, or github.githubassets.com (for
+        GitHub Gist stylesheets), which means your IP address and browser information are sent
+        to those services.
+      </p>
+
+      <h2>Webmentions and Bridgy Fed</h2>
+      <p>
+        This site supports <a href="https://webmention.io" target="_blank" rel="noopener noreferrer">webmention.io</a>
+        for receiving incoming webmentions and sending outgoing webmentions at build time. Incoming
+        webmentions are fetched during site builds and rendered statically, so your browser does
+        not connect to webmention.io when you read a page. If you send a webmention to a post on
+        sealjay.com, webmention.io processes the source URL and any public author metadata you
+        publish.
+      </p>
+      <p>
+        This site also connects to <a href="https://fed.brid.gy" target="_blank" rel="noopener noreferrer">Bridgy Fed</a>
+        (<code>fed.brid.gy</code> and <code>bsky.brid.gy</code>) for fediverse and Bluesky
+        bridging. Interactions from federated platforms may be relayed as webmentions via Bridgy
+        Fed.
       </p>
 
       <h2>Lawful basis</h2>

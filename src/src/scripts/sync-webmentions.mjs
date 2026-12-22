@@ -12,14 +12,59 @@ import { fileURLToPath } from 'node:url'
 import { readJson, writeJson } from './lib/json-file.mjs'
 
 const DOMAIN = 'sealjay.com'
+const TARGET_ORIGIN = 'https://sealjay.com'
 const API_BASE = 'https://webmention.io/api/mentions.jf2'
 const PER_PAGE = 100
+const FETCH_TIMEOUT_MS = 10000
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url))
 const DATA_FILE = join(__dirname, '..', 'data', 'webmentions.json')
 
+export function isSafeHttpUrl(value) {
+  if (typeof value !== 'string' || !value) return false
+  try {
+    const parsed = new URL(value)
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:'
+  } catch {
+    return false
+  }
+}
+
+export function sanitizeMention(mention) {
+  if (!mention || typeof mention !== 'object') return null
+  if (mention['wm-private']) return null
+
+  const target = mention['wm-target']
+  if (typeof target !== 'string') return null
+  try {
+    if (new URL(target).origin !== TARGET_ORIGIN) return null
+  } catch {
+    return null
+  }
+
+  if (mention['wm-source'] && !isSafeHttpUrl(mention['wm-source'])) {
+    return null
+  }
+
+  const sanitized = { ...mention }
+  if (sanitized.url && !isSafeHttpUrl(sanitized.url)) {
+    delete sanitized.url
+  }
+  if (
+    sanitized.author &&
+    typeof sanitized.author === 'object' &&
+    sanitized.author.url &&
+    !isSafeHttpUrl(sanitized.author.url)
+  ) {
+    const { url: _ignored, ...restAuthor } = sanitized.author
+    sanitized.author = restAuthor
+  }
+
+  return sanitized
+}
+
 async function fetchWebmentions(token, since) {
-  const mentions = []
+  const byId = new Map()
   let page = 0
 
   while (true) {
@@ -34,54 +79,59 @@ async function fetchWebmentions(token, since) {
     }
 
     const url = `${API_BASE}?${params}`
-    const res = await fetch(url)
+    const res = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
     if (!res.ok) {
       throw new Error(`webmention.io API error: ${res.status} ${res.statusText}`)
     }
 
     const data = await res.json()
     const children = data.children || []
-    mentions.push(...children)
+    for (const child of children) {
+      const clean = sanitizeMention(child)
+      if (!clean) continue
+      const id = clean['wm-id']
+      if (id !== undefined && id !== null) {
+        byId.set(id, clean)
+      }
+    }
 
     if (children.length < PER_PAGE) break
     page++
   }
 
-  return mentions
+  return Array.from(byId.values())
 }
 
-function groupByTarget(mentions) {
+export function groupByTarget(mentions) {
   const grouped = {}
   for (const mention of mentions) {
-    const target = mention['wm-target']
-    if (!target) continue
+    const clean = sanitizeMention(mention)
+    if (!clean) continue
+    const target = clean['wm-target']
     if (!grouped[target]) grouped[target] = []
-    grouped[target].push(mention)
+    grouped[target].push(clean)
   }
   return grouped
 }
 
-function mergeWebmentions(existing, fresh) {
+export function mergeWebmentions(existing, fresh) {
   const merged = { ...existing }
 
   for (const [target, mentions] of Object.entries(fresh)) {
-    if (!merged[target]) {
-      merged[target] = mentions
-      continue
+    const byId = new Map()
+    for (const m of merged[target] || []) {
+      byId.set(m['wm-id'], m)
     }
-
-    const existingIds = new Set(merged[target].map((m) => m['wm-id']))
     for (const mention of mentions) {
-      if (!existingIds.has(mention['wm-id'])) {
-        merged[target].push(mention)
-      }
+      byId.set(mention['wm-id'], mention)
     }
+    merged[target] = Array.from(byId.values())
   }
 
   return merged
 }
 
-function findLatestTimestamp(data) {
+export function findLatestTimestamp(data) {
   let latest = null
   for (const mentions of Object.values(data)) {
     for (const m of mentions) {
@@ -127,7 +177,9 @@ async function main() {
   console.log(`  Saved to ${DATA_FILE}`)
 }
 
-main().catch((err) => {
-  console.error('Webmention sync failed:', err)
-  process.exit(1)
-})
+if (import.meta.main) {
+  main().catch((err) => {
+    console.error('Webmention sync failed:', err)
+    process.exit(1)
+  })
+}

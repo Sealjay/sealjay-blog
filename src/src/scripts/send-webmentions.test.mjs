@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { authoredLinks, deliverWebmentions } from './send-webmentions.mjs'
+import { authoredLinks, deliverWebmentions, discoverEndpoint } from './send-webmentions.mjs'
 
 const source = 'https://sealjay.com/notes/2026-01-01/'
 const target = 'https://author.example/post?foo=1&bar=2'
@@ -54,10 +54,14 @@ test('leaves unavailable sources and failed discovery retryable', async () => {
   assert.equal((await deliverWebmentions(source, targets, tracking, missingSource)).retry, 1)
   const failedDiscovery = (url) => (url === source ? new Response(article) : new Response('', { status: 503 }))
   assert.equal((await deliverWebmentions(source, targets, tracking, failedDiscovery)).retry, 1)
-  assert.deepEqual(tracking, {})
+  assert.equal(tracking[key].status, 'retry')
+  assert.equal(tracking[key].attempts, 1)
 
   const noEndpoint = (url) => new Response(url === source ? article : '<html></html>')
-  assert.equal((await deliverWebmentions(source, targets, tracking, noEndpoint)).noEndpoint, 1)
+  assert.equal(
+    (await deliverWebmentions(source, targets, tracking, noEndpoint, Date.now() + 2 * 60 * 60 * 1000)).noEndpoint,
+    1,
+  )
   assert.deepEqual(tracking[key], { status: 'no-endpoint' })
 })
 
@@ -75,4 +79,65 @@ test('persists permanent 4xx failures and skips them on future runs', async () =
     assert.equal(second.skipped, 1)
     assert.equal(second.failed, 0)
   }
+})
+
+test('treats www.sealjay.com as same-origin alias of sealjay.com', () => {
+  const html = `<article class="note-article h-entry"><div class="e-content">
+    <a href="https://www.sealjay.com/about/">WWW</a>
+    <a href="https://author.example/post">External</a>
+  </div></article>`
+  assert.deepEqual([...authoredLinks(html, source)], ['https://author.example/post'])
+})
+
+test('discovers endpoints with RFC 8288 Link params, case-insensitive rel, empty href, base href, and User-Agent', async () => {
+  const withPrecedingParam = await discoverEndpoint(target, (_url, opts) => {
+    assert.equal(opts.headers['User-Agent'], 'sealjay.com Webmention sender')
+    return new Response('', {
+      headers: { Link: '<https://author.example/wm>; title="WM"; REL="alternate WebMention"' },
+    })
+  })
+  assert.equal(withPrecedingParam.href, 'https://author.example/wm')
+
+  const withEmptyLinkHref = await discoverEndpoint(target, () => {
+    return new Response('', { headers: { Link: '<>; rel="webmention"' } })
+  })
+  assert.equal(withEmptyLinkHref.href, target)
+
+  const withBaseHref = await discoverEndpoint(target, () => {
+    return new Response(
+      '<html><head><base href="https://cdn.author.example/app/"><link rel="WebMention" href="wm"></head></html>',
+      { headers: { 'Content-Type': 'text/html' } },
+    )
+  })
+  assert.equal(withBaseHref.href, 'https://cdn.author.example/app/wm')
+})
+
+test('bounds transient retries (403, 429, 503) to max 3 attempts with backoff', async () => {
+  const tracking = {}
+  const targets = new Set([target])
+  const transientFail = (url) => (url === source ? new Response(article) : new Response('', { status: 403 }))
+
+  const t0 = Date.parse('2026-12-22T00:00:00Z')
+  const r1 = await deliverWebmentions(source, targets, tracking, transientFail, t0)
+  assert.equal(r1.retry, 1)
+  assert.equal(tracking[key].attempts, 1)
+
+  // Within backoff window -> skipped
+  const rBackoff = await deliverWebmentions(source, targets, tracking, transientFail, t0 + 1000)
+  assert.equal(rBackoff.skipped, 1)
+
+  // After backoff -> attempt 2
+  const r2 = await deliverWebmentions(source, targets, tracking, transientFail, t0 + 2 * 60 * 60 * 1000)
+  assert.equal(r2.retry, 1)
+  assert.equal(tracking[key].attempts, 2)
+
+  // After backoff -> attempt 3 -> permanently failed
+  const r3 = await deliverWebmentions(source, targets, tracking, transientFail, t0 + 4 * 60 * 60 * 1000)
+  assert.equal(r3.failed, 1)
+  assert.equal(tracking[key].status, 'failed')
+  assert.equal(tracking[key].attempts, 3)
+
+  // Subsequent run -> skipped
+  const r4 = await deliverWebmentions(source, targets, tracking, transientFail, t0 + 6 * 60 * 60 * 1000)
+  assert.equal(r4.skipped, 1)
 })
