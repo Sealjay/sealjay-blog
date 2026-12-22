@@ -30,6 +30,48 @@ export async function GET() {
       url: '/privacy/',
       type: 'page' as const,
     },
+    {
+      title: 'Writing',
+      description: 'Articles on agentic AI, open source, and green software.',
+      tags: ['writing', 'blog', 'articles'],
+      url: '/blog/',
+      type: 'page' as const,
+    },
+    {
+      title: 'Speaking',
+      description: 'Talks, podcasts, and shorts.',
+      tags: ['speaking', 'talks', 'podcasts'],
+      url: '/speaking/',
+      type: 'page' as const,
+    },
+    {
+      title: 'Projects',
+      description: 'Open source software and side projects.',
+      tags: ['projects', 'open source', 'software'],
+      url: '/projects/',
+      type: 'page' as const,
+    },
+    {
+      title: 'Notes',
+      description: 'Short-form notes and links.',
+      tags: ['notes', 'microblog', 'links'],
+      url: '/notes/',
+      type: 'page' as const,
+    },
+    {
+      title: 'Full archive',
+      description: 'Chronological stream and archive of all writing, speaking, notes, and projects.',
+      tags: ['stream', 'archive', 'all'],
+      url: '/stream/',
+      type: 'page' as const,
+    },
+    {
+      title: 'Colophon',
+      description: 'Acknowledgements, tools, and licences behind sealjay.com.',
+      tags: ['colophon', 'acknowledgements', 'credits'],
+      url: '/acknowledgements/',
+      type: 'page' as const,
+    },
   ]
 
   const searchIndex = [

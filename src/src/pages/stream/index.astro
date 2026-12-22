@@ -198,6 +198,7 @@ const badgeLabels: Record<StreamItem['type'], string> = {
 
     const buttons = filters.querySelectorAll<HTMLButtonElement>('.stream-filter-btn')
     const groups = document.querySelectorAll<HTMLElement>('.stream-month')
+    const validFilters = new Set(Array.from(buttons, (b) => b.dataset.filter ?? 'all'))
 
     function showEntries(filter: string) {
       let count = 0
@@ -213,18 +214,30 @@ const badgeLabels: Record<StreamItem['type'], string> = {
       return count
     }
 
-    function setFilter(filter: string) {
+    function setFilter(filter: string, updateUrl = true) {
+      const nextFilter = validFilters.has(filter) ? filter : 'all'
       for (const button of buttons) {
-        button.setAttribute('aria-pressed', String(button.dataset.filter === filter))
+        button.setAttribute('aria-pressed', String(button.dataset.filter === nextFilter))
       }
-      const count = showEntries(filter)
+      const count = showEntries(nextFilter)
       status.textContent = count === 1 ? '1 entry' : `${count} entries`
+
+      if (updateUrl) {
+        const url = new URL(window.location.href)
+        if (nextFilter === 'all') {
+          url.searchParams.delete('type')
+        } else {
+          url.searchParams.set('type', nextFilter)
+        }
+        history.replaceState(null, '', url)
+      }
     }
 
     for (const button of buttons) {
       button.addEventListener('click', () => setFilter(button.dataset.filter ?? 'all'))
     }
-    setFilter('all')
+    const param = new URLSearchParams(window.location.search).get('type')
+    setFilter(param && validFilters.has(param) ? param : 'all', false)
     filters.hidden = false
     status.hidden = false
   }

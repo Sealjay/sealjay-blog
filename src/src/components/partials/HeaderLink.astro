@@ -6,13 +6,17 @@ type Props = HTMLAttributes<'a'>
 const { href } = Astro.props
 
 const { pathname } = Astro.url
-const isActive = href === pathname || href === pathname.replace(/\/$/, '')
+const normalizedHref = typeof href === 'string' ? href.replace(/\/$/, '') || '/' : ''
+const normalizedPath = pathname.replace(/\/$/, '') || '/'
+const isExact = normalizedHref === normalizedPath
+const isParent = !isExact && normalizedHref !== '/' && normalizedPath.startsWith(`${normalizedHref}/`)
+const isActive = isExact || isParent
 ---
 
 <a
   href={href}
   class="header-link"
-  aria-current={isActive ? 'page' : undefined}
+  aria-current={isExact ? 'page' : undefined}
   data-active={isActive ? '' : undefined}
 >
   <slot />

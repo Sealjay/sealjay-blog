@@ -59,14 +59,15 @@ const recentNoteDays = [...groupNotesByDay(notes)].slice(0, 3)
     </Container>
   </div>
 
-  <Section ariaLabel="Recent work">
+  <Section ariaLabel="Selected recent work">
     <Container>
-      <h2 class="section-title">Recent work</h2>
+      <h2 class="section-title">Selected recent work</h2>
       {recentWork.length > 0 && (
         <ul class="work-list" role="list">
           {recentWork.map((item) => <RecentWorkRow {...item} />)}
         </ul>
       )}
+      <a class="archive-link" href="/stream/">Browse the full archive <span aria-hidden="true">→</span></a>
     </Container>
   </Section>
 
@@ -89,9 +90,6 @@ const recentNoteDays = [...groupNotesByDay(notes)].slice(0, 3)
       </Container>
     </Section>
   )}
-  <Container>
-    <a class="archive-link full-stream" href="/stream/">View the full stream <span aria-hidden="true">→</span></a>
-  </Container>
 </Layout>
 
 <style>

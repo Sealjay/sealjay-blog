@@ -15,7 +15,7 @@ export const SITE_NAV = [
 ]
 
 export const SITE_SECONDARY_NAV = [
-  { name: 'Stream', path: '/stream' },
+  { name: 'Full archive', path: '/stream' },
   { name: 'Colophon', path: '/acknowledgements' },
 ]
 
