@@ -89,6 +89,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write
     timeout-minutes: 10
     runs-on: ubuntu-latest
     name: Send Webmentions
@@ -142,10 +143,15 @@ jobs:
           git checkout -B chore/update-sent-webmentions
           git commit -m "chore: update sent webmentions tracking [skip ci]"
           git push --force origin chore/update-sent-webmentions
-          if [ -z "$(gh pr list --head chore/update-sent-webmentions --state open --json number --jq '.[0].number')" ]; then
-            gh pr create \
+          PR_URL=$(gh pr list --head chore/update-sent-webmentions --state open --json url --jq '.[0].url')
+          if [ -z "$PR_URL" ]; then
+            PR_URL=$(gh pr create \
               --base main \
               --head chore/update-sent-webmentions \
               --title "chore: update sent webmentions tracking" \
-              --body "Automated update to sent webmentions tracking."
+              --body "Automated update to sent webmentions tracking.")
           fi
+          if [ "$(gh pr view "$PR_URL" --json autoMergeRequest --jq '.autoMergeRequest != null')" != "true" ]; then
+            gh pr merge "$PR_URL" --auto --squash --delete-branch
+          fi
+          gh workflow run pr-check.yml --ref chore/update-sent-webmentions

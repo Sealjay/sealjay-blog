@@ -15,6 +15,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write
     timeout-minutes: 15
     concurrency:
       group: sync-content
@@ -114,12 +115,30 @@ jobs:
           git checkout -B chore/sync-content
           git commit -m "chore: sync content (securing.quest + webmentions + mastodon + youtube)"
           git push --force origin chore/sync-content
-          if [ -z "$(gh pr list --head chore/sync-content --state open --json number --jq '.[0].number')" ]; then
-            gh pr create \
+          PR_URL=$(gh pr list --head chore/sync-content --state open --json url --jq '.[0].url')
+          if [ -z "$PR_URL" ]; then
+            PR_URL=$(gh pr create \
               --base main \
               --head chore/sync-content \
               --title "chore: sync content (securing.quest + webmentions + mastodon + youtube)" \
-              --body "Automated content sync from Securing Quest, Webmentions, Mastodon, and YouTube."
+              --body "Automated content sync from Securing Quest, Webmentions, Mastodon, and YouTube.")
+          fi
+          if [ "$(gh pr view "$PR_URL" --json autoMergeRequest --jq '.autoMergeRequest != null')" != "true" ]; then
+            gh pr merge "$PR_URL" --auto --squash --delete-branch
+          fi
+          gh workflow run pr-check.yml --ref chore/sync-content
+          merged=false
+          for _ in $(seq 1 18); do
+            sleep 10
+            state=$(gh pr view "$PR_URL" --json state --jq .state)
+            if [ "$state" = "MERGED" ]; then
+              gh workflow run swa-deploy.yml --ref main
+              merged=true
+              break
+            fi
+          done
+          if [ "$merged" != "true" ]; then
+            echo "::warning::PR $PR_URL did not auto-merge within 3 minutes; check PR Check logs."
           fi
 
       - name: Check sync status
