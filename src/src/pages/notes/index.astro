@@ -75,12 +75,17 @@ function getDaySummary(dayNotes: typeof notes): string | undefined {
                     ]}
                   >
                     {/* Top row: time + highlight badge */}
+                    <span class="p-author h-card hidden" aria-hidden="true">
+                      <a class="u-url p-name" href="https://sealjay.com">Chris Lloyd-Jones</a>
+                    </span>
                     <div class="note-card__meta">
                       <a
                         href={`/notes/${dateKey}/#${note.id}`}
-                        class="note-card__time"
+                        class="u-url note-card__time"
                       >
-                        {note.data.pubDateTime.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' })}
+                        <time class="dt-published" datetime={note.data.pubDateTime.toISOString()}>
+                          {note.data.pubDateTime.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' })}
+                        </time>
                       </a>
                       {note.data.isHighlight && (
                         <span class="note-card__highlight-badge">Highlight</span>
@@ -90,7 +95,7 @@ function getDaySummary(dayNotes: typeof notes): string | undefined {
                           href={note.data.inReplyTo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="note-card__reply-indicator"
+                          class="u-in-reply-to note-card__reply-indicator"
                           title={`Reply to ${note.data.inReplyTo}`}
                         >
                           <svg xmlns="http://www.w3.org/2000/svg" class="note-card__reply-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -115,7 +120,7 @@ function getDaySummary(dayNotes: typeof notes): string | undefined {
 
                     {/* Description / body preview */}
                     {note.data.description && (
-                      <p class="note-card__desc">{note.data.description}</p>
+                      <p class="e-content note-card__desc">{note.data.description}</p>
                     )}
 
                     {/* Bottom row: tags + external link */}
@@ -145,7 +150,7 @@ function getDaySummary(dayNotes: typeof notes): string | undefined {
                           href={note.data.mastodonUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="note-card__mastodon-link"
+                          class="u-syndication note-card__mastodon-link"
                           title="View on Mastodon"
                         >
                           <SocialIcon name="mastodon" class="h-4 w-4" />

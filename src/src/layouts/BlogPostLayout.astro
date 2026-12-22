@@ -116,7 +116,11 @@ const breadcrumbJsonLd = JSON.stringify({
     <a class="u-url" href={canonicalURL.href} style="display:none">{title}</a>
     {additionalAuthors?.map((a: { name: string; url?: string }) => (
       <span class="p-author h-card" style="display:none">
-        <a class="u-url p-name" href={a.url ?? '#'}>{a.name}</a>
+        {a.url ? (
+          <a class="u-url p-name" href={a.url}>{a.name}</a>
+        ) : (
+          <span class="p-name">{a.name}</span>
+        )}
       </span>
     ))}
     <span class="p-author h-card" style="display:none">
