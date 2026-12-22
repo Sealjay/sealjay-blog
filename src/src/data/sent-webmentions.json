@@ -1551,5 +1551,9 @@
   },
   "https://sealjay.com/notes/2026-10-18/ -> https://subvocal.company/preorder?ref=41FDC2D4749A058C": {
     "status": "no-endpoint"
+  },
+  "https://sealjay.com/blog/extracting-transcripts-and-insights-from-videos-in-python/ -> https://api-portal.videoindexer.ai/docs/services/Operations/operations/Get-Video-Access-Token": {
+    "status": "failed",
+    "httpStatus": 404
   }
 }
