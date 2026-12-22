@@ -68,7 +68,11 @@ function endpointFromHtml(node, base) {
 
 async function discoverEndpoint(target, request) {
   const response = await request(target, { headers: { Accept: 'text/html' }, signal: AbortSignal.timeout(10000) })
-  if (!response.ok) throw new Error(`Endpoint discovery returned HTTP ${response.status}`)
+  if (!response.ok) {
+    const error = new Error(`Endpoint discovery returned HTTP ${response.status}`)
+    error.status = response.status
+    throw error
+  }
 
   const base = response.url || target
   const link = response.headers.get('link') ?? ''
@@ -90,14 +94,19 @@ function hasResult(tracking, source, target) {
   return [record, legacy].some(
     (entry) =>
       entry?.status === 'no-endpoint' ||
+      entry?.status === 'failed' ||
       typeof entry?.endpoint === 'string' ||
       (typeof entry === 'string' && entry !== 'no-endpoint'),
   )
 }
 
+function isPermanentHttpStatus(status) {
+  return typeof status === 'number' && status >= 400 && status < 500 && status !== 408 && status !== 429
+}
+
 export async function deliverWebmentions(source, targets, tracking, request = fetch) {
   const pending = [...targets].filter((target) => !hasResult(tracking, source, target))
-  const result = { sent: 0, skipped: targets.size - pending.length, noEndpoint: 0, retry: 0 }
+  const result = { sent: 0, skipped: targets.size - pending.length, noEndpoint: 0, failed: 0, retry: 0 }
   if (pending.length === 0) return result
 
   let liveLinks
@@ -127,13 +136,23 @@ export async function deliverWebmentions(source, targets, tracking, request = fe
         redirect: 'manual',
         signal: AbortSignal.timeout(10000),
       })
-      if (!response.ok) throw new Error(`Delivery returned HTTP ${response.status}`)
+      if (!response.ok) {
+        const error = new Error(`Delivery returned HTTP ${response.status}`)
+        error.status = response.status
+        throw error
+      }
       tracking[key] = { endpoint: endpoint.href }
       result.sent++
       console.log(`Sent: ${key}`)
     } catch (error) {
-      result.retry++
-      console.warn(`Will retry ${key}: ${error.message}`)
+      if (isPermanentHttpStatus(error.status)) {
+        tracking[key] = { status: 'failed', httpStatus: error.status }
+        result.failed++
+        console.warn(`Permanent failure for ${key}: ${error.message}`)
+      } else {
+        result.retry++
+        console.warn(`Will retry ${key}: ${error.message}`)
+      }
     }
   }
   return result
@@ -143,7 +162,7 @@ async function main() {
   const dryRun = process.argv.includes('--dry-run')
   const files = await readdir(distDir, { recursive: true })
   const tracking = JSON.parse(await readFile(trackingFile, 'utf8'))
-  const totals = { sent: 0, skipped: 0, noEndpoint: 0, retry: 0 }
+  const totals = { sent: 0, skipped: 0, noEndpoint: 0, failed: 0, retry: 0 }
   let candidates = 0
 
   for (const file of files.sort().map((path) => path.split(sep).join('/'))) {
@@ -162,6 +181,7 @@ async function main() {
     totals.sent += result.sent
     totals.skipped += result.skipped
     totals.noEndpoint += result.noEndpoint
+    totals.failed += result.failed
     totals.retry += result.retry
   }
 
@@ -169,8 +189,8 @@ async function main() {
     console.log(`Pending Webmention candidates: ${candidates}`)
     return
   }
-  if (totals.sent || totals.noEndpoint) await writeJson(trackingFile, tracking)
-  const summary = `Webmentions: ${totals.sent} sent, ${totals.skipped} tracked, ${totals.noEndpoint} without an endpoint, ${totals.retry} pending retry.`
+  if (totals.sent || totals.noEndpoint || totals.failed) await writeJson(trackingFile, tracking)
+  const summary = `Webmentions: ${totals.sent} sent, ${totals.skipped} tracked, ${totals.noEndpoint} without an endpoint, ${totals.failed} failed permanently, ${totals.retry} pending retry.`
   console.log(summary)
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, `${summary}\n`)
 }

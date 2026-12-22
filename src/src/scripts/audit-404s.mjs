@@ -52,14 +52,22 @@ export const reported404Paths = [
 
 const excludedDirectories = new Set(['.git', 'node_modules', 'dist', '.astro', '.worktrees'])
 
-function walkFiles(root, files = []) {
-  for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
-    if (entry.isDirectory()) {
-      if (!excludedDirectories.has(entry.name)) walkFiles(path.join(root, entry.name), files)
-    } else if (entry.isFile()) {
-      files.push(path.join(root, entry.name))
+const walkCache = new Map()
+
+function walkFiles(root) {
+  if (walkCache.has(root)) return walkCache.get(root)
+  const files = []
+  const visit = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.isDirectory()) {
+        if (!excludedDirectories.has(entry.name)) visit(path.join(dir, entry.name))
+      } else if (entry.isFile()) {
+        files.push(path.join(dir, entry.name))
+      }
     }
   }
+  visit(root)
+  walkCache.set(root, files)
   return files
 }
 

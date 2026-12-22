@@ -108,6 +108,16 @@ jobs:
           git commit -m "chore: sync content (securing.quest + webmentions + mastodon + youtube)"
           git push
 
+      - name: Check sync status
+        if: >-
+          steps.sync_str.outcome != 'success' ||
+          steps.sync_webmentions.outcome != 'success' ||
+          steps.sync_mastodon.outcome != 'success' ||
+          steps.sync_youtube.outcome != 'success'
+        run: |
+          echo "::error::One or more content sync steps failed (str=${{ steps.sync_str.outcome }}, webmentions=${{ steps.sync_webmentions.outcome }}, mastodon=${{ steps.sync_mastodon.outcome }}, youtube=${{ steps.sync_youtube.outcome }})"
+          exit 1
+
     outputs:
       has_changes: ${{ steps.changes.outputs.has_changes }}
 
