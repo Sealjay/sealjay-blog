@@ -60,6 +60,16 @@ const hasAny = uniqueMentions.length > 0
 function avatarInitial(name?: string) {
   return (name || '?').trim().charAt(0) || '?'
 }
+
+function safeHttpUrl(raw?: string): string | null {
+  if (!raw) return null
+  try {
+    const parsed = new URL(raw)
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.href : null
+  } catch {
+    return null
+  }
+}
 ---
 
 {hasAny ? (
@@ -78,13 +88,22 @@ function avatarInitial(name?: string) {
             {likes.length} {likes.length === 1 ? 'Like' : 'Likes'}
           </h3>
           <div class="webmentions__avatars">
-            {likes.map((like) => (
-              <a href={like.author?.url || like.url || '#'} target="_blank" rel="noopener noreferrer nofollow" title={like.author?.name || 'Someone'} class="webmentions__avatar-link">
-                <span class="webmentions__avatar-fallback webmentions__avatar--overlap">
-                  {avatarInitial(like.author?.name)}
+            {likes.map((like) => {
+              const href = safeHttpUrl(like.author?.url) ?? safeHttpUrl(like.url)
+              return href ? (
+                <a href={href} target="_blank" rel="noopener noreferrer nofollow" title={like.author?.name || 'Someone'} class="webmentions__avatar-link">
+                  <span class="webmentions__avatar-fallback webmentions__avatar--overlap">
+                    {avatarInitial(like.author?.name)}
+                  </span>
+                </a>
+              ) : (
+                <span title={like.author?.name || 'Someone'} class="webmentions__avatar-link">
+                  <span class="webmentions__avatar-fallback webmentions__avatar--overlap">
+                    {avatarInitial(like.author?.name)}
+                  </span>
                 </span>
-              </a>
-            ))}
+              )
+            })}
           </div>
         </div>
       )}
@@ -95,13 +114,22 @@ function avatarInitial(name?: string) {
             {reposts.length} {reposts.length === 1 ? 'Repost' : 'Reposts'}
           </h3>
           <div class="webmentions__avatars">
-            {reposts.map((repost) => (
-              <a href={repost.author?.url || repost.url || '#'} target="_blank" rel="noopener noreferrer nofollow" title={repost.author?.name || 'Someone'} class="webmentions__avatar-link">
-                <span class="webmentions__avatar-fallback webmentions__avatar-fallback--repost">
-                  {avatarInitial(repost.author?.name)}
+            {reposts.map((repost) => {
+              const href = safeHttpUrl(repost.author?.url) ?? safeHttpUrl(repost.url)
+              return href ? (
+                <a href={href} target="_blank" rel="noopener noreferrer nofollow" title={repost.author?.name || 'Someone'} class="webmentions__avatar-link">
+                  <span class="webmentions__avatar-fallback webmentions__avatar-fallback--repost">
+                    {avatarInitial(repost.author?.name)}
+                  </span>
+                </a>
+              ) : (
+                <span title={repost.author?.name || 'Someone'} class="webmentions__avatar-link">
+                  <span class="webmentions__avatar-fallback webmentions__avatar-fallback--repost">
+                    {avatarInitial(repost.author?.name)}
+                  </span>
                 </span>
-              </a>
-            ))}
+              )
+            })}
           </div>
         </div>
       )}
@@ -112,35 +140,55 @@ function avatarInitial(name?: string) {
             {replies.length} {replies.length === 1 ? 'Reply' : 'Replies'}
           </h3>
           <div class="webmentions__replies">
-            {replies.map((reply) => (
-              <div class="webmentions__reply">
-                <a href={reply.author?.url || '#'} target="_blank" rel="noopener noreferrer nofollow" class="webmentions__reply-avatar-link">
-                  <span class="webmentions__reply-avatar-fallback">
-                    {avatarInitial(reply.author?.name)}
-                  </span>
-                </a>
-                <div class="webmentions__reply-content">
-                  <div class="webmentions__reply-meta">
-                    <a href={reply.author?.url || '#'} target="_blank" rel="noopener noreferrer nofollow" class="webmentions__reply-author">
-                      {reply.author?.name || 'Anonymous'}
+            {replies.map((reply) => {
+              const authorHref = safeHttpUrl(reply.author?.url)
+              const replyHref = safeHttpUrl(reply.url) ?? safeHttpUrl(reply['wm-source'])
+              return (
+                <div class="webmentions__reply">
+                  {authorHref ? (
+                    <a href={authorHref} target="_blank" rel="noopener noreferrer nofollow" class="webmentions__reply-avatar-link">
+                      <span class="webmentions__reply-avatar-fallback">
+                        {avatarInitial(reply.author?.name)}
+                      </span>
                     </a>
-                    {reply.published && (
-                      <time class="webmentions__reply-date" datetime={reply.published}>
-                        {new Date(reply.published).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
-                      </time>
+                  ) : (
+                    <span class="webmentions__reply-avatar-link">
+                      <span class="webmentions__reply-avatar-fallback">
+                        {avatarInitial(reply.author?.name)}
+                      </span>
+                    </span>
+                  )}
+                  <div class="webmentions__reply-content">
+                    <div class="webmentions__reply-meta">
+                      {authorHref ? (
+                        <a href={authorHref} target="_blank" rel="noopener noreferrer nofollow" class="webmentions__reply-author">
+                          {reply.author?.name || 'Anonymous'}
+                        </a>
+                      ) : (
+                        <span class="webmentions__reply-author">
+                          {reply.author?.name || 'Anonymous'}
+                        </span>
+                      )}
+                      {reply.published && (
+                        <time class="webmentions__reply-date" datetime={reply.published}>
+                          {new Date(reply.published).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                        </time>
+                      )}
+                    </div>
+                    {reply.content?.text && (
+                      <p class="webmentions__reply-text">
+                        {reply.content.text.length > 300 ? `${reply.content.text.slice(0, 300)}...` : reply.content.text}
+                      </p>
+                    )}
+                    {replyHref && (
+                      <a href={replyHref} target="_blank" rel="noopener noreferrer nofollow" class="webmentions__reply-link">
+                        View original
+                      </a>
                     )}
                   </div>
-                  {reply.content?.text && (
-                    <p class="webmentions__reply-text">
-                      {reply.content.text.length > 300 ? `${reply.content.text.slice(0, 300)}...` : reply.content.text}
-                    </p>
-                  )}
-                  <a href={reply.url || reply['wm-source']} target="_blank" rel="noopener noreferrer nofollow" class="webmentions__reply-link">
-                    View original
-                  </a>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       )}
@@ -151,16 +199,25 @@ function avatarInitial(name?: string) {
             {otherMentions.length} {otherMentions.length === 1 ? 'Mention' : 'Mentions'}
           </h3>
           <ul class="webmentions__mention-list">
-            {otherMentions.map((mention) => (
-              <li class="webmentions__mention-item">
-                <span class="webmentions__mention-avatar-fallback">
-                  {avatarInitial(mention.author?.name)}
-                </span>
-                <a href={mention.url || mention['wm-source']} target="_blank" rel="noopener noreferrer nofollow" class="webmentions__mention-link">
-                  {mention.author?.name || mention['wm-source']}
-                </a>
-              </li>
-            ))}
+            {otherMentions.map((mention) => {
+              const mentionHref = safeHttpUrl(mention.url) ?? safeHttpUrl(mention['wm-source'])
+              return (
+                <li class="webmentions__mention-item">
+                  <span class="webmentions__mention-avatar-fallback">
+                    {avatarInitial(mention.author?.name)}
+                  </span>
+                  {mentionHref ? (
+                    <a href={mentionHref} target="_blank" rel="noopener noreferrer nofollow" class="webmentions__mention-link">
+                      {mention.author?.name || mention['wm-source']}
+                    </a>
+                  ) : (
+                    <span class="webmentions__mention-link">
+                      {mention.author?.name || mention['wm-source']}
+                    </span>
+                  )}
+                </li>
+              )
+            })}
           </ul>
         </div>
       )}

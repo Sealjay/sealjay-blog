@@ -60,3 +60,19 @@ test('leaves unavailable sources and failed discovery retryable', async () => {
   assert.equal((await deliverWebmentions(source, targets, tracking, noEndpoint)).noEndpoint, 1)
   assert.deepEqual(tracking[key], { status: 'no-endpoint' })
 })
+
+test('persists permanent 4xx failures and skips them on future runs', async () => {
+  for (const status of [404, 410]) {
+    const tracking = {}
+    const targets = new Set([target])
+    const permanentFail = (url) => (url === source ? new Response(article) : new Response('', { status }))
+    const first = await deliverWebmentions(source, targets, tracking, permanentFail)
+    assert.equal(first.failed, 1)
+    assert.equal(first.retry, 0)
+    assert.deepEqual(tracking[key], { status: 'failed', httpStatus: status })
+
+    const second = await deliverWebmentions(source, targets, tracking, permanentFail)
+    assert.equal(second.skipped, 1)
+    assert.equal(second.failed, 0)
+  }
+})
