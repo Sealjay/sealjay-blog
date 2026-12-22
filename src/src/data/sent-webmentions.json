@@ -1242,5 +1242,8 @@
   "https://sealjay.com/notes/2026-04-23/ -> https://securing.quest/": {
     "status": "failed",
     "httpStatus": 404
+  },
+  "https://sealjay.com/notes/2026-10-18/ -> https://subvocal.company/preorder?ref=41FDC2D4749A058C": {
+    "status": "no-endpoint"
   }
 }
