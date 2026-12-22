@@ -30,30 +30,30 @@
     "send:webmentions": "bun src/scripts/send-webmentions.mjs"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.0",
-    "@astrojs/mdx": "^8.0.0",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.3",
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
     "@astrojs/tailwind": "^5.1.5",
-    "@fontsource-variable/bricolage-grotesque": "^5.2.10",
-    "@fontsource-variable/source-serif-4": "^5.2.9",
-    "@fontsource/bricolage-grotesque": "^5.2.10",
-    "@fontsource/ibm-plex-mono": "^5.2.7",
-    "@fontsource/source-serif-4": "^5.2.9",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "@fontsource/bricolage-grotesque": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/source-serif-4": "^5.3.2",
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/typography": "^0.5.20",
-    "astro": "^7.2.6",
-    "caniuse-lite": "^1.0.30001803",
-    "fuse.js": "^7.4.2",
-    "markdown-it": "^15.0.1",
+    "astro": "^7.5.2",
+    "caniuse-lite": "^1.0.30001835",
+    "fuse.js": "^7.5.0",
+    "markdown-it": "^15.1.1",
     "parse5": "^8.1.1",
-    "satori": "^0.33.4",
+    "satori": "^0.67.1",
     "tailwindcss": "^3.4.19",
-    "unist-util-visit": "^5.1.0"
+    "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.2",
-    "baseline-browser-mapping": "^2.10.42"
+    "@biomejs/biome": "^2.6.11",
+    "baseline-browser-mapping": "^2.11.45"
   },
   "overrides": {
     "baseline-browser-mapping": "^2.10.33",
