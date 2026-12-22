@@ -112,7 +112,10 @@
   },
   "https://sealjay.com/blog/bing-news-search-cli/ -> https://docs.microsoft.com/en-us/azure/cognitive-services/bing-web-search/bing-api-comparison": "no-endpoint",
   "https://sealjay.com/blog/bing-news-search-cli/ -> https://azure.microsoft.com/en/free/": "no-endpoint",
-  "https://sealjay.com/blog/bing-news-search-cli/ -> https://portal.azure.com/#create/microsoft.bingsearch": "no-endpoint",
+  "https://sealjay.com/blog/bing-news-search-cli/ -> https://portal.azure.com/#create/microsoft.bingsearch": {
+    "status": "failed",
+    "httpStatus": 403
+  },
   "https://sealjay.com/blog/bing-news-search-cli/ -> https://web.archive.org/web/20250805201420/https://www.microsoft.com/en-us/bing/apis/pricing": {
     "status": "no-endpoint"
   },
@@ -122,7 +125,10 @@
   "https://sealjay.com/blog/bing-news-search-cli/ -> https://docs.conda.io/en/latest/miniconda.html": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/blue-prism-world-london-2017/ -> https://www.businesswire.com/news/home/20170628005840/en/Blue-Prism-World-Events-in-New-York-and-London-Bring-Together-More-Than-1200-Robotic-Process-Automation-RPA-Users-Partners-Experts-and-Industry-Leaders": "no-endpoint",
+  "https://sealjay.com/blog/blue-prism-world-london-2017/ -> https://www.businesswire.com/news/home/20170628005840/en/Blue-Prism-World-Events-in-New-York-and-London-Bring-Together-More-Than-1200-Robotic-Process-Automation-RPA-Users-Partners-Experts-and-Industry-Leaders": {
+    "status": "failed",
+    "httpStatus": 403
+  },
   "https://sealjay.com/blog/blue-prism-world-london-2018/ -> https://news.microsoft.com/2018/06/04/microsoft-to-acquire-github-for-7-5-billion/": "no-endpoint",
   "https://sealjay.com/blog/blue-prism-world-london-2018/ -> https://www.prnewswire.com/news-releases/avanade-first-global-systems-integrator-si-to-become-authorized-training-partner-for-blue-prism-300664404.html": {
     "status": "no-endpoint"
@@ -175,7 +181,10 @@
   "https://sealjay.com/blog/call-to-action-success-factors/ -> https://creativecommons.org/licenses/by/4.0/": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/chatbot-implementation-best-practice-tips-from-avanade/ -> https://www.information-age.com/chatbot-implementation-best-practice-123479328/": "no-endpoint",
+  "https://sealjay.com/blog/chatbot-implementation-best-practice-tips-from-avanade/ -> https://www.information-age.com/chatbot-implementation-best-practice-123479328/": {
+    "status": "failed",
+    "httpStatus": 403
+  },
   "https://sealjay.com/blog/cognitive-search-law-part1-indexer/ -> https://learn.microsoft.com/en-us/azure/search/whats-new?WT.mc_id=AI-MVP-5004204": {
     "status": "no-endpoint"
   },
@@ -183,7 +192,10 @@
     "status": "no-endpoint"
   },
   "https://sealjay.com/blog/cognitive-search-law-part1-indexer/ -> https://techcommunity.microsoft.com/t5/azure-ai/introducing-semantic-search-bringing-more-meaningful-results-to/ba-p/2175636": "no-endpoint",
-  "https://sealjay.com/blog/cognitive-search-law-part1-indexer/ -> https://azuresdkdocs.blob.core.windows.net/$web/python/azure-search-documents/11.1.0/index.html": "no-endpoint",
+  "https://sealjay.com/blog/cognitive-search-law-part1-indexer/ -> https://azuresdkdocs.blob.core.windows.net/$web/python/azure-search-documents/11.1.0/index.html": {
+    "status": "failed",
+    "httpStatus": 404
+  },
   "https://sealjay.com/blog/cognitive-search-law-part1-indexer/ -> https://docs.microsoft.com/en-gb/azure/search/semantic-search-overview": "no-endpoint",
   "https://sealjay.com/blog/cognitive-search-law-part1-indexer/ -> https://github.com/Sealjay/py-cognitive-search": {
     "status": "no-endpoint"
@@ -192,9 +204,15 @@
     "status": "no-endpoint"
   },
   "https://sealjay.com/blog/cognitive-search-law-part1-indexer/ -> https://azure.microsoft.com/en-gb/free/": "no-endpoint",
-  "https://sealjay.com/blog/cognitive-search-law-part1-indexer/ -> https://portal.azure.com/#create/Microsoft.StorageAccount-ARM": "no-endpoint",
+  "https://sealjay.com/blog/cognitive-search-law-part1-indexer/ -> https://portal.azure.com/#create/Microsoft.StorageAccount-ARM": {
+    "status": "failed",
+    "httpStatus": 403
+  },
   "https://sealjay.com/blog/cognitive-search-law-part1-indexer/ -> https://azure.microsoft.com/en-gb/features/storage-explorer/": "no-endpoint",
-  "https://sealjay.com/blog/cognitive-search-law-part1-indexer/ -> https://portal.azure.com/#create/Microsoft.Search": "no-endpoint",
+  "https://sealjay.com/blog/cognitive-search-law-part1-indexer/ -> https://portal.azure.com/#create/Microsoft.Search": {
+    "status": "failed",
+    "httpStatus": 403
+  },
   "https://sealjay.com/blog/cognitive-search-law-part1-indexer/ -> https://docs.microsoft.com/en-us/azure/search/search-sku-tier": "no-endpoint",
   "https://sealjay.com/blog/cognitive-search-law-part1-indexer/ -> https://docs.microsoft.com/en-us/azure/search/semantic-search-overview": "no-endpoint",
   "https://sealjay.com/blog/cognitive-search-law-part1-indexer/ -> https://docs.microsoft.com/en-us/azure/search/search-what-is-an-index#attributes": "no-endpoint",
@@ -211,7 +229,10 @@
   "https://sealjay.com/blog/cognitive-search-series/ -> https://www.legislation.gov.uk/new/data.feed": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/cognitive-search-series/ -> https://likegeeks.com/python-web-crawler-scrapy/#:~:text=Scrapy%20is%20a%20Python%20web%20framework%20that%20you,data%20in%20spreadsheets%20or%20any%20other%20business%20need.": "no-endpoint",
+  "https://sealjay.com/blog/cognitive-search-series/ -> https://likegeeks.com/python-web-crawler-scrapy/#:~:text=Scrapy%20is%20a%20Python%20web%20framework%20that%20you,data%20in%20spreadsheets%20or%20any%20other%20business%20need.": {
+    "status": "failed",
+    "httpStatus": 404
+  },
   "https://sealjay.com/blog/cognitive-search-series/ -> https://tailwindui.com/components?utm_source=tailwindcss&utm_medium=navigation": {
     "status": "no-endpoint"
   },
@@ -227,14 +248,20 @@
   "https://sealjay.com/blog/cognitive-search-series/ -> https://www.pulumi.com/docs/guides/continuous-delivery/github-actions/": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/creative-sector-embracing-the-use-of-ai/ -> https://azure.microsoft.com/en-us/services/cognitive-services/bing-image-search-api/?WT.mc_id=AI-MVP-5004204": "no-endpoint",
+  "https://sealjay.com/blog/creative-sector-embracing-the-use-of-ai/ -> https://azure.microsoft.com/en-us/services/cognitive-services/bing-image-search-api/?WT.mc_id=AI-MVP-5004204": {
+    "status": "failed",
+    "httpStatus": 404
+  },
   "https://sealjay.com/blog/creative-sector-embracing-the-use-of-ai/ -> https://docs.microsoft.com/en-us/azure/cognitive-services/speech-service/how-to-custom-voice-create-voice?WT.mc_id=AI-MVP-5004204": {
     "status": "no-endpoint"
   },
   "https://sealjay.com/blog/creative-sector-embracing-the-use-of-ai/ -> https://www.wix.com/": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/creative-sector-embracing-the-use-of-ai/ -> https://logojoy.com/": "no-endpoint",
+  "https://sealjay.com/blog/creative-sector-embracing-the-use-of-ai/ -> https://logojoy.com/": {
+    "status": "failed",
+    "httpStatus": 403
+  },
   "https://sealjay.com/blog/creative-sector-embracing-the-use-of-ai/ -> https://docs.microsoft.com/en-us/shows/ai-show/sketch2code?WT.mc_id=AI-MVP-5004204": {
     "status": "no-endpoint"
   },
@@ -244,7 +271,10 @@
   "https://sealjay.com/blog/creative-sector-embracing-the-use-of-ai/ -> https://www.thereforefilms.com/sunspring.html": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/creative-sector-embracing-the-use-of-ai/ -> https://www.udemy.com/artificial-intelligence-music-creation-remixing-2018/": "no-endpoint",
+  "https://sealjay.com/blog/creative-sector-embracing-the-use-of-ai/ -> https://www.udemy.com/artificial-intelligence-music-creation-remixing-2018/": {
+    "status": "failed",
+    "httpStatus": 403
+  },
   "https://sealjay.com/blog/creative-sector-embracing-the-use-of-ai/ -> https://aiva.ai/creations": {
     "status": "no-endpoint"
   },
@@ -281,7 +311,10 @@
   "https://sealjay.com/blog/extracting-transcripts-and-insights-from-videos-in-python/ -> https://pypi.org/project/aio-videoindexer/": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/extracting-transcripts-and-insights-from-videos-in-python/ -> https://api-portal.videoindexer.ai/docs/services/Operations/operations/Get-Video-Access-Token?": "no-endpoint",
+  "https://sealjay.com/blog/extracting-transcripts-and-insights-from-videos-in-python/ -> https://api-portal.videoindexer.ai/docs/services/Operations/operations/Get-Video-Access-Token?": {
+    "status": "failed",
+    "httpStatus": 404
+  },
   "https://sealjay.com/blog/extracting-transcripts-and-insights-from-videos-in-python/ -> https://aio-videoindexer.readthedocs.io/en/latest/": {
     "status": "no-endpoint"
   },
@@ -348,14 +381,20 @@
   "https://sealjay.com/blog/foundry-browser-use/ -> https://github.com/microsoft/presidio": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/gartner-5-emerging-technology-trends-with-transformational-impact/ -> https://www.information-age.com/5-emerging-technology-trends-gartner-123484932/": "no-endpoint",
+  "https://sealjay.com/blog/gartner-5-emerging-technology-trends-with-transformational-impact/ -> https://www.information-age.com/5-emerging-technology-trends-gartner-123484932/": {
+    "status": "failed",
+    "httpStatus": 403
+  },
   "https://sealjay.com/blog/github-copilot-gpt-3-powered-coding/ -> https://web.archive.org/web/20240926140931/https://www.avanade.com/en/blogs/techs-and-specs/software-development/github-copilot": {
     "status": "no-endpoint"
   },
   "https://sealjay.com/blog/github-copilot-gpt-3-powered-coding/ -> https://docs.microsoft.com/en-us/shows/devops-lab/whats-new-in-devops-at-github-universe?WT.mc_id=AI-MVP-5004204": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/github-copilot-gpt-3-powered-coding/ -> https://learn.microsoft.com/en-us/copilot/github/about-github-copilot-individual?WT.mc_id=AI-MVP-5004204": "no-endpoint",
+  "https://sealjay.com/blog/github-copilot-gpt-3-powered-coding/ -> https://learn.microsoft.com/en-us/copilot/github/about-github-copilot-individual?WT.mc_id=AI-MVP-5004204": {
+    "status": "failed",
+    "httpStatus": 404
+  },
   "https://sealjay.com/blog/github-copilot-gpt-3-powered-coding/ -> https://copilot.github.com/": {
     "status": "no-endpoint"
   },
@@ -382,8 +421,14 @@
   "https://sealjay.com/blog/green-software-making-an-impact/ -> http://creativecommons.org/licenses/by-nc-sa/3.0/": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/green-software-making-an-impact/ -> https://www.computerweekly.com/news/252510873/Industry-group-aims-to-tackle-energy-efficient-software-development": "no-endpoint",
-  "https://sealjay.com/blog/green-software-making-an-impact/ -> https://github.com/Green-Software-Foundation/software_carbon_intensity/blob/main/Software_Carbon_Intensity/Software_Carbon_Intensity_Specification.md#software-sustainability-actions": "no-endpoint",
+  "https://sealjay.com/blog/green-software-making-an-impact/ -> https://www.computerweekly.com/news/252510873/Industry-group-aims-to-tackle-energy-efficient-software-development": {
+    "status": "failed",
+    "httpStatus": 403
+  },
+  "https://sealjay.com/blog/green-software-making-an-impact/ -> https://github.com/Green-Software-Foundation/software_carbon_intensity/blob/main/Software_Carbon_Intensity/Software_Carbon_Intensity_Specification.md#software-sustainability-actions": {
+    "status": "failed",
+    "httpStatus": 404
+  },
   "https://sealjay.com/blog/green-software-making-an-impact/ -> https://docs.microsoft.com/en-us/azure/databricks/applications/machine-learning/preprocess-data/transfer-learning-tensorflow?WT.mc_id=AI-MVP-5004204": {
     "status": "no-endpoint"
   },
@@ -403,12 +448,21 @@
   "https://sealjay.com/blog/green-software-making-an-impact/ -> https://github.com/Green-Software-Foundation/software_carbon_intensity": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/how-facial-recognition-technology-threatens-basic-privacy-rights/ -> https://www.computerweekly.com/feature/How-facial-recognition-technology-threatens-basic-privacy-rights": "no-endpoint",
+  "https://sealjay.com/blog/how-facial-recognition-technology-threatens-basic-privacy-rights/ -> https://www.computerweekly.com/feature/How-facial-recognition-technology-threatens-basic-privacy-rights": {
+    "status": "failed",
+    "httpStatus": 403
+  },
   "https://sealjay.com/blog/idg-connect-ai-creative/ -> https://web.archive.org/web/20200815075716/https://www.idgconnect.com/idgconnect/analysis-review/1500175/ai-impacting-creative-industries": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/industry-group-aims-to-tackle-energy-efficient-software-development/ -> https://www.computerweekly.com/news/252510873/Industry-group-aims-to-tackle-energy-efficient-software-development": "no-endpoint",
-  "https://sealjay.com/blog/industry-group-aims-to-tackle-energy-efficient-software-development/ -> https://www.computing.co.uk/news/4041994/industry-initiative-aims-foster-green-software-development": "no-endpoint",
+  "https://sealjay.com/blog/industry-group-aims-to-tackle-energy-efficient-software-development/ -> https://www.computerweekly.com/news/252510873/Industry-group-aims-to-tackle-energy-efficient-software-development": {
+    "status": "failed",
+    "httpStatus": 403
+  },
+  "https://sealjay.com/blog/industry-group-aims-to-tackle-energy-efficient-software-development/ -> https://www.computing.co.uk/news/4041994/industry-initiative-aims-foster-green-software-development": {
+    "status": "failed",
+    "httpStatus": 403
+  },
   "https://sealjay.com/blog/industry-group-aims-to-tackle-energy-efficient-software-development/ -> https://web.archive.org/web/20220112125813/https://texasnewstoday.com/industry-initiatives-are-aimed-at-facilitating-green-software-development/572493/": {
     "status": "no-endpoint"
   },
@@ -466,11 +520,17 @@
   },
   "https://sealjay.com/blog/power-automate-for-individual-group-notifications/ -> https://developer.microsoft.com/en-us/offers/30-days-to-learn-it": "no-endpoint",
   "https://sealjay.com/blog/power-automate-for-individual-group-notifications/ -> https://flow.microsoft.com/": "no-endpoint",
-  "https://sealjay.com/blog/power-automate-for-individual-group-notifications/ -> https://adaptivecards.io/samples/Restaurant.html": "no-endpoint",
+  "https://sealjay.com/blog/power-automate-for-individual-group-notifications/ -> https://adaptivecards.io/samples/Restaurant.html": {
+    "status": "failed",
+    "httpStatus": 404
+  },
   "https://sealjay.com/blog/power-automate-for-individual-group-notifications/ -> https://html-online.com/editor/": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/quantum-computing-coming-soon-to-an-enterprise-near-you/ -> https://www.information-age.com/quantum-computing-enterprise-123479402/": "no-endpoint",
+  "https://sealjay.com/blog/quantum-computing-coming-soon-to-an-enterprise-near-you/ -> https://www.information-age.com/quantum-computing-enterprise-123479402/": {
+    "status": "failed",
+    "httpStatus": 403
+  },
   "https://sealjay.com/blog/querying-azure-digital-twins-with-powerbi/ -> https://learn.microsoft.com/en-us/azure/digital-twins/concepts-data-history?WT.mc_id=AI-MVP-5004204": {
     "status": "no-endpoint"
   },
@@ -500,7 +560,10 @@
     "status": "no-endpoint"
   },
   "https://sealjay.com/blog/ready-by-design-help-to-design-a-better-digital-future/ -> https://www.women-in-technology.com/agenda": "no-endpoint",
-  "https://sealjay.com/blog/str-ai-appsec-is-still-appsec/ -> https://securing.quest/blog/ai-appsec-is-still-appsec/": "no-endpoint",
+  "https://sealjay.com/blog/str-ai-appsec-is-still-appsec/ -> https://securing.quest/blog/ai-appsec-is-still-appsec/": {
+    "status": "failed",
+    "httpStatus": 404
+  },
   "https://sealjay.com/blog/tech-talent-2021/ -> https://twitter.com/hashtag/TechTalent2021?src=hash&ref_src=twsrc%5Etfw": {
     "status": "no-endpoint"
   },
@@ -513,7 +576,10 @@
   "https://sealjay.com/blog/tech-talent-2021/ -> https://twitter.com/hashtag/jobs?src=hash&ref_src=twsrc%5Etfw": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/tech-talent-2021/ -> https://twitter.com/avanadeuki?ref_src=twsrc%5Etfw": "no-endpoint",
+  "https://sealjay.com/blog/tech-talent-2021/ -> https://twitter.com/avanadeuki?ref_src=twsrc%5Etfw": {
+    "status": "failed",
+    "httpStatus": 403
+  },
   "https://sealjay.com/blog/tech-talent-2021/ -> https://t.co/NG42T2iUmF": "no-endpoint",
   "https://sealjay.com/blog/tech-talent-2021/ -> https://t.co/ZVZjjDvxbR": {
     "status": "no-endpoint"
@@ -555,7 +621,10 @@
   "https://sealjay.com/blog/the-metaverse-is-it-finally-here/ -> https://learn.microsoft.com/en-us/mesh/overview?WT.mc_id=AI-MVP-5004204": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/the-metaverse-is-it-finally-here/ -> https://learn.microsoft.com/en-us/microsoftteams/plan-immersive-spaces?WT.mc_id=AI-MVP-5004204": "no-endpoint",
+  "https://sealjay.com/blog/the-metaverse-is-it-finally-here/ -> https://learn.microsoft.com/en-us/microsoftteams/plan-immersive-spaces?WT.mc_id=AI-MVP-5004204": {
+    "status": "failed",
+    "httpStatus": 404
+  },
   "https://sealjay.com/blog/the-metaverse-is-it-finally-here/ -> https://hubs.mozilla.com/": {
     "status": "no-endpoint"
   },
@@ -653,7 +722,10 @@
   "https://sealjay.com/blog/why-cios-should-focus-on-trimming-their-internal-email-footprint/ -> https://twitter.com/cliffsaran": {
     "status": "no-endpoint"
   },
-  "https://sealjay.com/blog/why-cios-should-focus-on-trimming-their-internal-email-footprint/ -> https://www.computerweekly.com/news/252467564/Why-CIOs-should-focus-on-trimming-their-internal-email-footprint": "no-endpoint",
+  "https://sealjay.com/blog/why-cios-should-focus-on-trimming-their-internal-email-footprint/ -> https://www.computerweekly.com/news/252467564/Why-CIOs-should-focus-on-trimming-their-internal-email-footprint": {
+    "status": "failed",
+    "httpStatus": 403
+  },
   "https://sealjay.com/ -> https://orcid.org/0000-0001-7995-7865": "no-endpoint",
   "https://sealjay.com/ -> https://mvp.microsoft.com/en-US/mvp/profile/224176f9-f3a7-eb11-b1ac-000d3a53daf4": "no-endpoint",
   "https://sealjay.com/ -> https://openuk.uk/": "no-endpoint",
@@ -1114,5 +1186,61 @@
   },
   "https://sealjay.com/notes/2026-04-29/ -> https://www.computing.co.uk/analysis/2026/open-source-isn-t-free-we-re-just-not-paying-for-it": {
     "status": "no-endpoint"
+  },
+  "https://sealjay.com/blog/bing-news-search-cli/ -> https://azure.microsoft.com/en/free/?WT.mc_id=AI-MVP-5004204": {
+    "status": "failed",
+    "httpStatus": 404
+  },
+  "https://sealjay.com/blog/compliance-is-just-rules/ -> https://securing.quest/": {
+    "status": "failed",
+    "httpStatus": 404
+  },
+  "https://sealjay.com/blog/extracting-transcripts-and-insights-from-videos-in-python/ -> https://docs.microsoft.com/en-us/azure/media-services/video-indexer/?WT.mc_id=AI-MVP-5004204": {
+    "status": "failed",
+    "httpStatus": 404
+  },
+  "https://sealjay.com/blog/foundry-browser-use/ -> https://securing.quest/": {
+    "status": "failed",
+    "httpStatus": 404
+  },
+  "https://sealjay.com/blog/str-one-key-to-the-whole-dungeon/ -> https://securing.quest/blog/one-key-to-the-whole-dungeon/": {
+    "status": "failed",
+    "httpStatus": 404
+  },
+  "https://sealjay.com/blog/str-one-key-to-the-whole-dungeon/ -> https://securing.quest/": {
+    "status": "failed",
+    "httpStatus": 404
+  },
+  "https://sealjay.com/blog/str-your-ai-agents-need-a-bouncer/ -> https://securing.quest/blog/your-ai-agents-need-a-bouncer/": {
+    "status": "failed",
+    "httpStatus": 404
+  },
+  "https://sealjay.com/blog/unlocking-content-with-summaries-and-insight/ -> https://docs.microsoft.com/en-us/azure/media-services/video-indexer/video-indexer-overview?WT.mc_id=AI-MVP-5004204": {
+    "status": "failed",
+    "httpStatus": 404
+  },
+  "https://sealjay.com/notes/2024-10-21/ -> https://securing.quest/": {
+    "status": "failed",
+    "httpStatus": 404
+  },
+  "https://sealjay.com/notes/2026-02-16/ -> https://fed.brid.gy/": {
+    "status": "failed",
+    "httpStatus": 400
+  },
+  "https://sealjay.com/notes/2026-02-17/ -> https://fosstodon.org/@deshipu/116085868861480748": {
+    "status": "failed",
+    "httpStatus": 404
+  },
+  "https://sealjay.com/notes/2026-02-17/ -> https://fosstodon.org/@deshipu/116086219290323069": {
+    "status": "failed",
+    "httpStatus": 404
+  },
+  "https://sealjay.com/notes/2026-02-18/ -> https://www.forbes.com/sites/donmuir/2026/02/04/300-billion-evaporated-the-saaspocalypse-has-begun/": {
+    "status": "failed",
+    "httpStatus": 403
+  },
+  "https://sealjay.com/notes/2026-04-23/ -> https://securing.quest/": {
+    "status": "failed",
+    "httpStatus": 404
   }
 }
